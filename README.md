@@ -27,7 +27,7 @@ A comprehensive collection of high-performance AI prompts, Python-based GUI util
 | **[AI-PROMPT-ENGINEER.txt](./AI-PROMPT-ENGINEER.txt)** | A meta-prompt that generates optimized prompts based on your requirements. |
 | **[coding assistant master prompt.txt](./coding%20assistant%20master%20prompt.txt)** | A "Zero-Effort" coding assistant prompt for full-code generation. |
 | **[The-CODE-ANALYZER-MASTER-PROMPT.txt](./The-CODE-ANALYZER-MASTER-PROMPT.txt)** | Specialized for analyzing complex codebases and architectural flaws. |
-| **[AI-HUMANIZER(writes like human).txt](./AI-HUMANIZER(writes like%20human).txt)** | Refines AI-generated text to sound more natural and human-like. |
+| **[AI-HUMANIZER(writes like human).txt](./AI-HUMANIZER(writes%20like%20human).txt)** | Refines AI-generated text to sound more natural and human-like. |
 | **[The-Master-Archtect-Prompt-Template.md](./The-Master-Archtect-Prompt-Template.md)** | A structured template for planning software architecture. |
 | **[Context Limit Bypass Strategy.txt](./Context%20Limit%20Bypass%20Strategy.txt)** | Techniques for managing large codebases in AI conversations. |
 | **[The STEPS METHOD.txt](./The%20STEPS%20METHOD.txt)** | A logical framework for multi-step AI task execution. |
