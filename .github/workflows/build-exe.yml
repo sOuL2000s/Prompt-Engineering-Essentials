@@ -1,0 +1,44 @@
+name: Build and Release Smart Power Manager EXE
+
+on:
+  push:
+    paths:
+      - 'smart_shutdown_manager.py'
+      - 'Launch_Smart_Manager.bat'
+      - '.github/workflows/build-exe.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install psutil pyinstaller
+
+    - name: Build EXE with PyInstaller
+      run: |
+        pyinstaller --noconsole --onefile --name "SmartPowerManager" smart_shutdown_manager.py
+
+    - name: Verify compiled executable
+      run: |
+        dir dist
+
+    - name: Create Release and Upload Asset
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: v1.0.${{ github.run_number }}
+        name: "Smart Power & Task Manager v1.0.${{ github.run_number }}"
+        body: "Automated standalone Windows executable (.exe) build containing zero Python dependencies required for end users."
+        files: dist/SmartPowerManager.exe
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
