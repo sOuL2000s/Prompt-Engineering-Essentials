@@ -5,6 +5,7 @@ on:
     paths:
       - 'smart_shutdown_manager.py'
       - 'Launch_Smart_Manager.bat'
+      - 'app.ico'
       - '.github/workflows/build-exe.yml'
 
 jobs:
@@ -23,11 +24,11 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install psutil pyinstaller
+        pip install psutil pyinstaller pillow
 
-    - name: Build EXE with PyInstaller
+    - name: Build EXE with PyInstaller and Custom Icon
       run: |
-        pyinstaller --noconsole --onefile --name "SmartPowerManager" smart_shutdown_manager.py
+        pyinstaller --noconsole --onefile --icon=app.ico --name "SmartPowerManager" smart_shutdown_manager.py
 
     - name: Verify compiled executable
       run: |
@@ -38,7 +39,7 @@ jobs:
       with:
         tag_name: v1.0.${{ github.run_number }}
         name: "Smart Power & Task Manager v1.0.${{ github.run_number }}"
-        body: "Automated standalone Windows executable (.exe) build containing zero Python dependencies required for end users."
+        body: "Automated standalone Windows executable (.exe) build with custom approved SVG-based icon. Zero Python required for end users."
         files: dist/SmartPowerManager.exe
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
