@@ -159,13 +159,13 @@ class AdvancedSmartPowerManager:
         self.search_entry.pack(side=tk.LEFT, padx=(0, 15), ipady=3)
         
         # Filter Buttons (User Apps / All Processes / High RAM)
-        self.btn_filter_apps = tk.Button(self.control_bar, text="📱 Applications Only", font=("Segoe UI", 9, "bold"), bg=self.theme["btn_primary"], fg="white", bd=0, cursor="hand2", padx=8, py=3, command=lambda: self.set_filter("apps"))
+        self.btn_filter_apps = tk.Button(self.control_bar, text="📱 Applications Only", font=("Segoe UI", 9, "bold"), bg=self.theme["btn_primary"], fg="white", bd=0, cursor="hand2", padx=8, pady=3, command=lambda: self.set_filter("apps"))
         self.btn_filter_apps.pack(side=tk.LEFT, padx=3)
         
-        self.btn_filter_all = tk.Button(self.control_bar, text="⚙️ All Processes", font=("Segoe UI", 9), bg=self.theme["btn_secondary"], fg="white", bd=0, cursor="hand2", padx=8, py=3, command=lambda: self.set_filter("all"))
+        self.btn_filter_all = tk.Button(self.control_bar, text="⚙️ All Processes", font=("Segoe UI", 9), bg=self.theme["btn_secondary"], fg="white", bd=0, cursor="hand2", padx=8, pady=3, command=lambda: self.set_filter("all"))
         self.btn_filter_all.pack(side=tk.LEFT, padx=3)
         
-        self.btn_filter_high = tk.Button(self.control_bar, text="🔥 High RAM (>100MB)", font=("Segoe UI", 9), bg=self.theme["btn_secondary"], fg="white", bd=0, cursor="hand2", padx=8, py=3, command=lambda: self.set_filter("high_mem"))
+        self.btn_filter_high = tk.Button(self.control_bar, text="🔥 High RAM (>100MB)", font=("Segoe UI", 9), bg=self.theme["btn_secondary"], fg="white", bd=0, cursor="hand2", padx=8, pady=3, command=lambda: self.set_filter("high_mem"))
         self.btn_filter_high.pack(side=tk.LEFT, padx=3)
 
         # Quick Refresh & Count Label
